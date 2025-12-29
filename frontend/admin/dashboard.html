@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Online Booking Services</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <nav class="navbar" style="background: var(--bg-surface);">
+        <div class="container flex-between">
+            <span class="nav-brand text-gradient">Online Service Pro Admin</span>
+            <div class="nav-links flex-center">
+                <button id="logout-btn" class="btn btn-outline" style="padding: 0.25rem 0.75rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 100px;">
+
+        <div class="grid grid-cols-4" style="margin-bottom: 2rem;">
+            <div class="card text-center">
+                <h3 id="total-bookings">0</h3>
+                <p class="text-muted">Total Bookings</p>
+            </div>
+            <div class="card text-center">
+                <h3 id="pending-bookings" class="status-pending">0</h3>
+                <p class="text-muted">Pending</p>
+            </div>
+            <div class="card text-center">
+                <h3 id="completed-bookings" class="status-completed">0</h3>
+                <p class="text-muted">Completed</p>
+            </div>
+            <div class="card text-center">
+                <h3 id="total-revenue">$0</h3> <!-- Mock -->
+                <p class="text-muted">Est. Revenue</p>
+            </div>
+        </div>
+
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="bookings">Manage Bookings</button>
+            <button class="tab-btn" data-tab="services">Manage Services</button>
+        </div>
+
+        <!-- Bookings Tab -->
+        <div id="manage-bookings" class="tab-content active">
+            <div class="card">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bookings-body">
+                        <!-- Rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div id="manage-services" class="tab-content">
+            <div class="flex-between" style="margin-bottom: 1.5rem;">
+                <h2>Services List</h2>
+                <button id="add-service-btn" class="btn btn-primary">+ Add New Service</button>
+            </div>
+            <div id="admin-services-list" class="grid grid-cols-3">
+                <!-- Services -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Add Service Modal -->
+    <div id="service-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal">&times;</span>
+            <h2>Add New Service</h2>
+            <form id="add-service-form" style="margin-top: 1.5rem;">
+                <div class="form-group">
+                    <label class="form-label">Service Title</label>
+                    <input type="text" id="service-title" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea id="service-desc" class="form-control" rows="2" required></textarea>
+                </div>
+
+                <div class="grid grid-cols-2" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Price</label>
+                        <input type="text" id="service-price" class="form-control" placeholder="2000" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Available In (City)</label>
+                        <input type="text" id="service-city" class="form-control" placeholder="City (e.g. Lahore)"
+                            required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Provider Name</label>
+                        <input type="text" id="service-provider" class="form-control"
+                            placeholder="e.g. Ali Electricians">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Work Type</label>
+                        <select id="service-work-type" class="form-control">
+                            <option value="Full Time">Full Time</option>
+                            <option value="Part Time">Part Time</option>
+                            <option value="Morning Shift">Morning Shift</option>
+                            <option value="Evening Shift">Evening Shift</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Contact Number</label>
+                        <input type="text" id="service-contact" class="form-control" placeholder="0300-1234567">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Experience</label>
+                        <input type="text" id="service-experience" class="form-control" placeholder="e.g. 5 Years">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Add Service</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+
+</html>

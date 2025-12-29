@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - ServicePro</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/user.css">
+</head>
+
+<body>
+
+    <!-- Sidebar / Topbar Layout -->
+    <nav class="navbar">
+        <div class="container flex-between">
+            <a href="../index.html" class="nav-brand text-gradient">ServicePro</a>
+            <div class="nav-links flex-center">
+                <span id="user-name" style="margin-right: 1rem; color: var(--text-muted);">Welcome, User</span>
+                <button id="logout-btn" class="btn btn-outline"
+                    style="padding: 0.25rem 0.75rem; font-size: 0.875rem;">Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top: 100px; padding-bottom: 50px;">
+
+        <!-- Tabs -->
+        <div class="dashboard-tabs">
+            <button class="tab-btn active" data-tab="book">Book Services</button>
+            <button class="tab-btn" data-tab="history">My Bookings</button>
+        </div>
+
+        <!-- Book Services Tab -->
+        <div id="book-services" class="tab-content active">
+            <h2 style="margin-bottom: 1.5rem;">Available Services</h2>
+            <div id="services-list" class="grid grid-cols-3">
+                <!-- Services injected here -->
+            </div>
+        </div>
+
+        <!-- My Bookings Tab -->
+        <div id="booking-history" class="tab-content">
+            <h2 style="margin-bottom: 1.5rem;">Booking Status</h2>
+            <div class="card" style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="bookings-table-body">
+                        <!-- Rows injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="booking-modal" class="modal">
+        <div class="modal-content card">
+            <span class="close-modal">&times;</span>
+            <h2 id="modal-service-title">Book Service</h2>
+
+            <!-- Service Details Section -->
+            <div id="modal-service-details"
+                style="background: rgba(255,255,255,0.05); padding: 1rem; border-radius: 8px; margin-top: 1rem; font-size: 0.9rem;">
+                <!-- Details injected by JS -->
+            </div>
+
+            <form id="booking-form" style="margin-top: 0.5rem;">
+                <input type="hidden" id="service-id">
+
+                <div class="grid grid-cols-2" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Your Name</label>
+                        <input type="text" id="booking-name" class="form-control" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Contact Number</label>
+                        <input type="tel" id="booking-contact" class="form-control" placeholder="0300-..." required>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2" style="gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Preferred Date</label>
+                        <input type="date" id="booking-date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email (Optional)</label>
+                        <input type="email" id="booking-email" class="form-control" placeholder="Email">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Work Issue</label>
+                    <textarea id="booking-notes" class="form-control" rows="2"
+                        placeholder="Describe issue (e.g. AC not cooling)"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;">Confirm
+                    Booking</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/user.js"></script>
+</body>
+
+</html>
